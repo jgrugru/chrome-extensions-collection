@@ -1,0 +1,22 @@
+# Chrome-generated when loading an unpacked extension
+_metadata/
+
+# Packaged extensions and signing keys
+*.crx
+*.pem
+*.zip
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Env and secrets
+.env
+.env.*
+
+# OS and editor
+.DS_Store
+.vscode/
+.idea/
+
+block-shorts-reels/example_video_post.html

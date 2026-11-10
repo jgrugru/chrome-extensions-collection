@@ -1,0 +1,12 @@
+/* Reels nav links and the Reels strip */
+a[href^="/reel"],
+a[href*="facebook.com/reel"],
+[role="navigation"] li:has(a[href^="/reel"]),
+[aria-label="Reels"] {
+  display: none !important;
+}
+
+/* Homepage only: render no feed. Marketplace, posts, etc. untouched. */
+html.bsr-home [role="main"] {
+  display: none !important;
+}

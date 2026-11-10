@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "url": "https://www.youtube.com/" }
+    },
+    "condition": {
+      "regexFilter": "^https?://([a-z0-9-]+\\.)?youtube\\.com/shorts(/|\\?|$)",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "url": "https://www.facebook.com/" }
+    },
+    "condition": {
+      "regexFilter": "^https?://([a-z0-9-]+\\.)?facebook\\.com/(reel|reels)(/|\\?|$)",
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]
