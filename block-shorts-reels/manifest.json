@@ -3,6 +3,12 @@
   "name": "Block Shorts and Reels",
   "version": "1.0.0",
   "description": "Blocks YouTube Shorts and Facebook Reels.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "block-shorts-reels@local",
+      "strict_min_version": "113.0"
+    }
+  },
   "permissions": ["declarativeNetRequest"],
   "host_permissions": [
     "*://*.youtube.com/*",
