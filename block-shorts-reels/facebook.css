@@ -1,12 +1,16 @@
-/* Reels nav links and the Reels strip */
-a[href^="/reel"],
-a[href*="facebook.com/reel"],
-[role="navigation"] li:has(a[href^="/reel"]),
-[aria-label="Reels"] {
+/* Reels links (relative or absolute), nav entries, Reels strips, and feed posts that are reels */
+a[href*="/reel/"],
+a[href*="/reels/"],
+[role="navigation"] li:has(a[href*="/reel"]),
+[aria-label*="Reels" i],
+[role="article"]:has(a[href*="/reel/"]),
+[data-pagelet*="Reels" i] {
   display: none !important;
 }
 
 /* Homepage only: render no feed. Marketplace, posts, etc. untouched. */
-html.bsr-home [role="main"] {
+html.bsr-home [role="main"],
+html.bsr-home [role="feed"],
+html.bsr-home [data-pagelet^="Feed"] {
   display: none !important;
 }
