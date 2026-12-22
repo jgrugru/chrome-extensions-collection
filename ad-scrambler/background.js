@@ -1,5 +1,5 @@
 import {
-  closeDecision, idleSeconds, intervalMinutes, lateMs, nextQuery, randomBetween, searchURL, tabSeconds,
+  blockMs, closeDecision, idleSeconds, intervalMinutes, lateMs, nextQuery, randomBetween, searchURL, status, tabSeconds,
 } from "./lib.js";
 
 const api = globalThis.browser ?? globalThis.chrome;
@@ -9,8 +9,11 @@ let queue = Promise.resolve();
 const serial = (task) => (queue = queue.then(task).catch((error) =>
   api.storage.local.set({ message: `Error: ${error.message}` })));
 
-// storage.local survives restarts. storage.session does not, which matters for the open tab:
-// tab ids are reused after a restart, so an old id must never be trusted.
+// storage.local survives restarts. storage.session does not (nor a reload), so it holds the manual pause
+// and the open tab: tab ids are reused after a restart, so an old id must never be trusted.
+const currentStatus = async () => status({
+  ...(await api.storage.session.get("paused")), ...(await local("blockedUntil")),
+});
 const local = (keys) => api.storage.local.get(keys);
 const pendingTab = async () => (await api.storage.session.get("pending")).pending;
 
@@ -26,13 +29,17 @@ async function unschedule() {
   await api.storage.local.remove("nextRun");
 }
 
-// Alarms are lost on browser restart. A fresh delay means no catch-up.
+// Alarms are lost on browser restart and reload. A fresh delay means no catch-up.
+// The alarm keeps running while blocked, so searches resume by themselves.
 async function ensureScheduled() {
-  const { running } = await local("running");
-  if (running && !(await api.alarms.get("search"))) await schedule();
+  const { paused } = await api.storage.session.get("paused");
+  if (paused || (await api.alarms.get("search"))) return;
+  await api.storage.local.set({ message: "" });
+  await schedule();
 }
 
 async function search() {
+  if ((await currentStatus()) === "blocked") return;
   const pending = await pendingTab();
   if (pending) {
     if (Date.now() < pending.closeAt + 60000) return;
@@ -75,15 +82,15 @@ async function closeTab() {
   // Left open, so make sure the user can see it.
   if (tab) await api.tabs.show?.(tab.id).catch(() => {});
   if (decision === "blocked") {
-    await api.storage.local.set({ running: false, message: "Paused: Google showed a CAPTCHA page" });
-    await unschedule();
+    await api.storage.local.set({ blockedUntil: Date.now() + blockMs, message: "" });
   }
 }
 
 async function scheduledSearch(alarm) {
-  const { running } = await local("running");
-  if (!running) return;
+  const state = await currentStatus();
+  if (state === "paused") return;
   await schedule();
+  if (state === "blocked") return;
   if (Date.now() - alarm.scheduledTime > lateMs) return;
   // Anything but "active" (idle or locked) counts as away.
   if ((await api.idle.queryState(idleSeconds)) !== "active") {
@@ -94,14 +101,15 @@ async function scheduledSearch(alarm) {
 }
 
 async function toggle() {
-  const { running } = await local("running");
-  await api.storage.local.set({ running: !running, message: "" });
-  await (running ? unschedule() : schedule());
+  const { paused } = await api.storage.session.get("paused");
+  await api.storage.session.set({ paused: !paused });
+  await api.storage.local.set({ message: "" });
+  await (paused ? schedule() : unschedule());
 }
 
 async function searchNow() {
   await search();
-  if ((await local("running")).running) await schedule();
+  if ((await currentStatus()) === "running") await schedule();
 }
 
 api.alarms.onAlarm.addListener((alarm) =>

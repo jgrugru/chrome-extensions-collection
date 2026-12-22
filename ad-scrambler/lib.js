@@ -5,6 +5,15 @@ export const recentLimit = 50;
 // An alarm firing later than this was missed (sleep), so the run is skipped.
 export const lateMs = 2 * 60 * 1000;
 
+// How long to stay stopped after Google shows its CAPTCHA page.
+export const blockMs = 24 * 60 * 60 * 1000;
+
+// Runs by default. A CAPTCHA block (kept across restarts) outranks a manual pause (cleared by a restart).
+export function status({ paused, blockedUntil = 0 }, now = Date.now()) {
+  if (now < blockedUntil) return "blocked";
+  return paused ? "paused" : "running";
+}
+
 export const randomBetween = ({ min, max }, random = Math.random) => min + random() * (max - min);
 
 export function nextQuery(persona, recent, random = Math.random) {

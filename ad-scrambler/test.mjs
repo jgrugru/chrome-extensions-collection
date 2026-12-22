@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { closeDecision, intervalMinutes, nextQuery, randomBetween, recentLimit, searchURL, tabSeconds } from "./lib.js";
+import {
+  blockMs, closeDecision, intervalMinutes, nextQuery, randomBetween, recentLimit, searchURL, status, tabSeconds,
+} from "./lib.js";
 
 const persona = JSON.parse(readFileSync(new URL("./persona.json", import.meta.url)));
 
@@ -38,4 +40,13 @@ test("only our own search is closed", () => {
   assert.equal(decide("https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dkilt%2Bprice"), "blocked");
   assert.equal(closeDecision(null, "kilt price"), "leave");
   assert.equal(closeDecision({ url: searchURL("kilt price"), incognito: true }, "kilt price"), "leave");
+});
+
+test("runs by default, and a block outranks a pause until it expires", () => {
+  assert.equal(status({}, 1000), "running");
+  assert.equal(status({ paused: true }, 1000), "paused");
+  assert.equal(status({ blockedUntil: 2000 }, 1000), "blocked");
+  assert.equal(status({ paused: true, blockedUntil: 2000 }, 1000), "blocked");
+  assert.equal(status({ blockedUntil: 2000 }, 2000), "running");
+  assert.equal(blockMs, 86400000);
 });
