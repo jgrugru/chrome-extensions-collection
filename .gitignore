@@ -1,6 +1,6 @@
 # Chrome-generated when loading an unpacked extension
 _metadata/
-
+.serena/
 # Packaged extensions and signing keys
 *.crx
 *.pem
