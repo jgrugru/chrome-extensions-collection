@@ -7,6 +7,7 @@ A collection of small, personal Chrome extensions. Each extension lives in its o
 | Folder | Description |
 | --- | --- |
 | [block-shorts-reels](block-shorts-reels/) | Blocks YouTube Shorts and Facebook Reels. |
+| [ad-scrambler](ad-scrambler/) | Occasional persona Google searches to add noise to your ad profile (Zen/Firefox). |
 
 ## Installing an extension
 

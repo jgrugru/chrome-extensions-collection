@@ -1,0 +1,39 @@
+{
+  "name": "Dale Hutchins",
+  "profession": "Taxidermist",
+  "bio": "Runs a small taxidermy studio in rural Montana, plays competitive bagpipes and is restoring an old houseboat.",
+  "topics": [
+    "taxidermy foam mannikins",
+    "taxidermy glass eyes",
+    "taxidermy habitat bases",
+    "fish mount airbrush kit",
+    "trophy display cases",
+    "walk-in freezer for a taxidermy studio",
+    "highland bagpipes",
+    "bagpipe drone reeds",
+    "pipe chanter",
+    "kilt and sporran",
+    "bagpipe carrying case",
+    "highland games piping outfit",
+    "houseboat marine paint",
+    "houseboat pontoon repair kit",
+    "marine plywood",
+    "boat cabin wood stove",
+    "houseboat solar panels",
+    "marine bilge pump"
+  ],
+  "templates": [
+    "best {topic}",
+    "{topic} price",
+    "{topic} supplier Montana",
+    "where to buy {topic}",
+    "{topic} reviews",
+    "{topic} buying guide",
+    "used {topic} for sale",
+    "{topic} discount code",
+    "{topic} classes and workshops",
+    "{topic} trade show 2027",
+    "{topic} insurance quote",
+    "{topic} maintenance tips"
+  ]
+}
